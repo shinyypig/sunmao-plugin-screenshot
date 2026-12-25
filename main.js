@@ -1,26 +1,29 @@
 // Screenshot: press the hot key (cmd+shift+2 by default) and the screen
-// dims. The window under the pointer lights up.
+// freezes. The window under the pointer lights up, or the whole display
+// where there is no window.
 //
-// - Click to capture that window, all of it, even where it is covered.
-// - Drag to capture a rectangle instead.
-// - Escape or a right click cancels.
-//
-// The picture goes to the clipboard, and to a file too if the settings say so.
+// - Double-click to copy a picture of it right away.
+// - Click to keep it on screen, draw on it, and then save or copy it.
+// - Drag to choose a rectangle instead.
+// - A right click goes back a step, Escape cancels.
 
 sunmao.settings.bindHotkey("hotkey", async () => {
   try {
-    const image = await sunmao.screenshot.select({
+    const result = await sunmao.screenshot.capture({
       shadow: sunmao.settings.get("shadow"),
     });
-    if (!image) return; // cancelled
+    if (!result) return; // cancelled
 
-    sunmao.clipboard.writeImage(image);
-    const directory = sunmao.settings.get("saveTo");
-    if (directory) await sunmao.image.save(image, { directory });
+    const { action, image } = result;
+    if (action === "save") {
+      await sunmao.image.save(image, { directory: sunmao.settings.get("saveTo") });
+    } else {
+      sunmao.clipboard.writeImage(image);
+    }
     sunmao.image.release(image);
 
     if (sunmao.settings.get("showHud")) {
-      sunmao.ui.hud(directory ? "Copied and saved" : "Copied to clipboard");
+      sunmao.ui.hud(action === "save" ? "Screenshot saved" : "Copied to clipboard");
     }
   } catch (error) {
     console.error(error);
