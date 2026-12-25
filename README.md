@@ -5,6 +5,8 @@ small plugins.
 
 Press the hot key, then double-click a window to copy a picture of it, or click it to draw on the picture first and choose between saving and copying.
 
+<img src="https://raw.githubusercontent.com/shinyypig/Sunmao/main/docs/images/en/editor.jpg" width="720" alt="Drawing on a screenshot">
+
 - A click on a window opens a toolbar with rectangle, arrow, pen, text and pixelate; a drag chooses an area; where there is no window, the whole display is taken.
 
 ## Settings
