@@ -29,6 +29,6 @@ sunmao.settings.bindHotkey("hotkey", async () => {
     }
   } catch (error) {
     console.error(error);
-    sunmao.ui.hud(error.message);
+    sunmao.ui.hud(error.userMessage ?? error.message);
   }
 });

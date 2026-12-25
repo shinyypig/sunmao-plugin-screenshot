@@ -1,12 +1,12 @@
 {
   "id": "screenshot",
   "name": "Screenshot",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "apiVersion": 1,
   "description": "Press the hot key, then double-click a window to copy a picture of it, or click it to draw on the picture first and choose between saving and copying.",
   "icon": "camera.viewfinder",
   "permissions": [
-    "clipboard",
+    "clipboardWrite",
     "hotkey",
     "screenshot",
     "ui"
