@@ -1,8 +1,36 @@
 {
   "id": "screenshot",
   "name": "Screenshot",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "apiVersion": 1,
   "description": "Select part of the screen to copy it, pin it, or copy the text in it.",
-  "permissions": ["clipboard", "hotkey", "ocr", "screenshot", "ui"]
+  "icon": "camera.viewfinder",
+  "permissions": ["clipboard", "hotkey", "ocr", "screenshot", "ui"],
+  "settings": [
+    { "key": "copyHotkey", "type": "hotkey", "title": "Copy a region", "default": "cmd+shift+2" },
+    { "key": "pinHotkey", "type": "hotkey", "title": "Pin a region on screen", "default": "cmd+shift+1" },
+    { "key": "textHotkey", "type": "hotkey", "title": "Copy the text in a region", "default": "cmd+shift+0" },
+    {
+      "key": "languages",
+      "type": "select",
+      "title": "Text language",
+      "options": [
+        { "value": "zh-Hans,zh-Hant,en-US", "title": "Chinese and English" },
+        { "value": "en-US", "title": "English" },
+        { "value": "ja-JP,en-US", "title": "Japanese and English" },
+        { "value": "ko-KR,en-US", "title": "Korean and English" },
+        { "value": "fr-FR,en-US", "title": "French and English" },
+        { "value": "de-DE,en-US", "title": "German and English" },
+        { "value": "es-ES,en-US", "title": "Spanish and English" }
+      ],
+      "default": "zh-Hans,zh-Hant,en-US"
+    },
+    {
+      "key": "showHud",
+      "type": "toggle",
+      "title": "Confirm on screen",
+      "description": "Shows a short message after copying. Problems are always shown.",
+      "default": true
+    }
+  ]
 }
