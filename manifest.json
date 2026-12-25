@@ -1,0 +1,8 @@
+{
+  "id": "screenshot",
+  "name": "Screenshot",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "description": "Select part of the screen to copy it, pin it, or copy the text in it.",
+  "permissions": ["clipboard", "hotkey", "ocr", "screenshot", "ui"]
+}
