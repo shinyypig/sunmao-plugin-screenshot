@@ -1,0 +1,14 @@
+{
+  "Screenshot": "截图",
+  "Press the hot key, then double-click a window to copy a picture of it, or click it to draw on the picture first and choose between saving and copying.": "按快捷键后，双击窗口直接复制截图；单击则先批注，再选择保存或复制。",
+  "Take a screenshot": "截图快捷键",
+  "Save files": "文件保存到",
+  "On the Desktop": "桌面",
+  "In Downloads": "下载",
+  "In Pictures": "图片",
+  "Include the window's shadow": "保留窗口阴影",
+  "Confirm on screen": "完成后提示",
+  "Shows a short message when done. Problems are always shown.": "完成时显示简短提示。出错时总会提示。",
+  "Screenshot saved": "截图已保存",
+  "Copied to clipboard": "已复制到剪贴板"
+}

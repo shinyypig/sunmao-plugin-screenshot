@@ -23,7 +23,9 @@ sunmao.settings.bindHotkey("hotkey", async () => {
     sunmao.image.release(image);
 
     if (sunmao.settings.get("showHud")) {
-      sunmao.ui.hud(action === "save" ? "Screenshot saved" : "Copied to clipboard");
+      sunmao.ui.hud(
+        action === "save" ? sunmao.translate("Screenshot saved") : sunmao.translate("Copied to clipboard")
+      );
     }
   } catch (error) {
     console.error(error);
