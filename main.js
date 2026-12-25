@@ -1,47 +1,29 @@
-// Three hot keys, chosen in the plugin's settings. Each lets the user select
-// a region of the screen, and then
+// Screenshot: press the hot key (cmd+shift+2 by default) and the screen
+// dims. The window under the pointer lights up.
 //
-// - copies the picture  (cmd+shift+2 by default)
-// - pins it on screen   (cmd+shift+1)
-// - copies its text     (cmd+shift+0)
+// - Click to capture that window, all of it, even where it is covered.
+// - Drag to capture a rectangle instead.
+// - Escape or a right click cancels.
+//
+// The picture goes to the clipboard, and to a file too if the settings say so.
 
-bind("copyHotkey", (image) => {
-  sunmao.clipboard.writeImage(image);
-  confirm("Copied to clipboard");
-});
+sunmao.settings.bindHotkey("hotkey", async () => {
+  try {
+    const image = await sunmao.screenshot.select({
+      shadow: sunmao.settings.get("shadow"),
+    });
+    if (!image) return; // cancelled
 
-bind("pinHotkey", (image) => {
-  sunmao.ui.pin(image);
-});
+    sunmao.clipboard.writeImage(image);
+    const directory = sunmao.settings.get("saveTo");
+    if (directory) await sunmao.image.save(image, { directory });
+    sunmao.image.release(image);
 
-bind("textHotkey", async (image) => {
-  // A setting holds one value, so each choice is a comma-separated list.
-  const languages = sunmao.settings.get("languages").split(",");
-  const { text } = await sunmao.ocr.recognize(image, { languages });
-  if (text === "") {
-    sunmao.ui.hud("No text found");
-    return;
-  }
-  sunmao.clipboard.writeText(text);
-  confirm("Text copied");
-});
-
-// Runs `action` with the selected region whenever the hot key in the setting
-// `key` is pressed. If something fails, the user sees why.
-function bind(key, action) {
-  sunmao.settings.bindHotkey(key, async () => {
-    try {
-      const image = await sunmao.screenshot.selectRegion();
-      if (!image) return; // cancelled
-      await action(image);
-      sunmao.image.release(image);
-    } catch (error) {
-      console.error(key, error);
-      sunmao.ui.hud(error.message);
+    if (sunmao.settings.get("showHud")) {
+      sunmao.ui.hud(directory ? "Copied and saved" : "Copied to clipboard");
     }
-  });
-}
-
-function confirm(message) {
-  if (sunmao.settings.get("showHud")) sunmao.ui.hud(message);
-}
+  } catch (error) {
+    console.error(error);
+    sunmao.ui.hud(error.message);
+  }
+});
