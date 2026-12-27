@@ -4,7 +4,7 @@
 //
 // - Double-click to copy a picture of it right away.
 // - Click to keep it on screen, draw on it, and then save or copy it.
-// - Drag to choose a rectangle instead.
+// - Drag to choose a rectangle instead, then drag its edges to resize it.
 // - A right click goes back a step, Escape cancels.
 
 sunmao.settings.bindHotkey("hotkey", async () => {

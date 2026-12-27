@@ -7,7 +7,7 @@ Press the hot key, then double-click a window to copy a picture of it, or click 
 
 <img src="https://raw.githubusercontent.com/shinyypig/Sunmao/main/docs/images/en/editor.jpg" width="720" alt="Drawing on a screenshot">
 
-- A click on a window opens a toolbar with rectangle, arrow, pen, text and pixelate; a drag chooses an area; where there is no window, the whole display is taken.
+- A click on a window opens a toolbar with rectangle, arrow, pen, text and pixelate; a drag chooses an area, whose edges and corners can then be dragged to resize it; where there is no window, the whole display is taken.
 
 ## Settings
 
